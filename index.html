@@ -413,6 +413,17 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   .foot{flex-direction:column;align-items:flex-start;gap:12px}
   .foot .fbrand{letter-spacing:.22em}
 }
+/* ---------- desktop: o vídeo é vertical, então ocupa uma coluna à direita ---------- */
+@media (min-width:901px){
+  .hero{--media-w:clamp(420px,40vw,760px)}
+  .hero-media{left:auto;width:var(--media-w);background:#141414}
+  .hero-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,#141414 0,rgba(20,20,20,0) 18%),linear-gradient(180deg,rgba(20,20,20,.65) 0,rgba(20,20,20,0) 130px)}
+  .hero-chapter .inner{max-width:calc(100vw - var(--media-w) - clamp(20px,5vw,72px) - 24px)}
+  .hero h1{font-size:clamp(52px,6vw,104px)}
+  .hero-lines{font-size:clamp(36px,4.2vw,72px)}
+  .hero-title2{font-size:clamp(38px,4.4vw,74px)}
+}
 @media (max-width:520px){
   .steps-grid{grid-template-columns:1fr;gap:30px}
   .step p{max-width:44ch}
@@ -449,7 +460,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
 <header class="nav" id="nav">
   <a class="brand" href="#inicio" aria-label="Dra. Letícia Taynara — início">Letícia <b>Taynara</b></a>
   <nav class="nav-links" aria-label="Navegação principal">
-    <a href="#especialidades">Especialidades</a>
+    <a href="#especialidades">Atuação</a>
     <a href="#sobre">Sobre</a>
     <a href="#avaliacao">Avaliação</a>
     <a href="#resultados">Resultados</a>
@@ -469,7 +480,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     <div class="hero-chapters">
       <div class="hero-chapter hero-chapter--intro">
         <div class="inner">
-          <p class="eyebrow" data-in="-0.10 0.00" data-out="0.18 0.26">Odontologia &amp; Estética Facial</p>
+          <p class="eyebrow" data-in="-0.10 0.00" data-out="0.18 0.26">Cirurgiã-dentista · Clínica geral</p>
           <h1>
             <span data-in="-0.10 0.00" data-out="0.20 0.28" style="display:block">Dra. Letícia</span>
             <span class="thin" data-in="-0.10 0.00" data-out="0.21 0.29">Taynara</span>
@@ -479,7 +490,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
       </div>
       <div class="hero-chapter">
         <div class="inner">
-          <p class="eyebrow" data-in="0.30 0.37" data-out="0.57 0.63">Especialidades</p>
+          <p class="eyebrow" data-in="0.30 0.37" data-out="0.57 0.63">Áreas de atuação</p>
           <p class="hero-lines">
             <span data-in="0.32 0.40" data-out="0.58 0.64"><i>01</i>Implantes</span>
             <span data-in="0.35 0.43" data-out="0.59 0.65"><i>02</i>Cirurgias</span>
@@ -492,13 +503,13 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
         <div class="inner">
           <p class="eyebrow" data-in="0.68 0.75">Agende sua avaliação</p>
           <p class="hero-title2" data-in="0.70 0.78">Sorrir sem pensar <span class="it">duas vezes</span></p>
-          <p class="hero-sub" data-in="0.73 0.81">A primeira conversa é pelo WhatsApp, sem compromisso: conte o que você procura e combine a sua avaliação em Entre Rios de Minas-MG.</p>
+          <p class="hero-sub" data-in="0.73 0.81">A primeira conversa é pelo WhatsApp: conte o que você procura e combine a sua avaliação em Entre Rios de Minas-MG.</p>
           <div class="hero-actions" data-in="0.76 0.84">
             <a class="btn btn-dark" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
               Agendar avaliação
             </a>
-            <a class="btn btn-ghost" href="#especialidades">Especialidades</a>
+            <a class="btn btn-ghost" href="#especialidades">Áreas de atuação</a>
           </div>
           <div class="hero-meta" data-in="0.79 0.87">
             <span><b>CRO-MG</b> 66065</span>
@@ -540,7 +551,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   <div class="wrap">
     <div class="chapters-head">
       <div>
-        <p class="kicker reveal">Especialidades</p>
+        <p class="kicker reveal">Áreas de atuação</p>
         <h2 class="reveal rd1">Três frentes,<br /><span class="it">um só cuidado</span></h2>
       </div>
       <p class="lead reveal rd2" style="margin-top:0">Da reabilitação do sorriso ao equilíbrio do rosto, cada frente é conduzida com planejamento individual e conversa franca sobre possibilidades e limites.</p>
@@ -610,11 +621,11 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     <div class="about-copy">
       <p class="kicker reveal">Sobre a Dra.</p>
       <h2 class="reveal rd1">Letícia<br /><span class="it">Taynara</span></h2>
-      <p class="reveal rd1">Cirurgiã-dentista em <strong>Entre Rios de Minas-MG</strong>, a Dra. Letícia une odontologia e estética facial em um mesmo olhar: o sorriso e o rosto pensados juntos, sem separar função de beleza.</p>
+      <p class="reveal rd1">Cirurgiã-dentista, clínica geral, em <strong>Entre Rios de Minas-MG</strong>, a Dra. Letícia une odontologia e estética facial em um mesmo olhar: o sorriso e o rosto pensados juntos, sem separar função de beleza.</p>
       <p class="reveal rd2">Sua atuação se concentra em <strong>implantes, cirurgias e harmonização facial</strong> — frentes que exigem precisão técnica e sensibilidade estética na mesma medida. Cada paciente é recebido com escuta, explicação clara do plano e respeito ao seu tempo de decidir.</p>
       <dl class="cred reveal rd2">
         <div><dt>Registro</dt><dd>CRO-MG<br />66065</dd></div>
-        <div><dt>Atuação</dt><dd>Odontologia &amp;<br />Estética Facial</dd></div>
+        <div><dt>Atuação</dt><dd>Clínica<br />geral</dd></div>
         <div><dt>Onde</dt><dd>Entre Rios<br />de Minas · MG</dd></div>
       </dl>
     </div>
@@ -626,7 +637,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   <div class="wrap">
     <p class="kicker reveal">Como funciona</p>
     <h2 class="reveal rd1">Da primeira conversa<br />ao <span class="it">novo sorriso</span></h2>
-    <p class="lead reveal rd2">Sem compromisso e sem pressa: a avaliação é o momento de entender o seu caso e as suas opções — inclusive a de não fazer nada agora.</p>
+    <p class="lead reveal rd2">Sem pressa: a avaliação é o momento de entender o seu caso e as suas opções — inclusive a de não fazer nada agora.</p>
     <div class="steps-grid">
       <div class="step reveal">
         <div class="n">1</div>
@@ -661,17 +672,17 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
         <p class="kicker reveal">Resultados</p>
         <h2 class="reveal rd1">Sorrisos que já<br />passaram <span class="it">por aqui</span></h2>
       </div>
-      <p class="lead reveal rd2" style="margin-top:0">Registros de restauração estética publicados no perfil da Dra. Letícia — antes e depois, do jeito que ela compartilha com os pacientes.</p>
+      <p class="lead reveal rd2" style="margin-top:0">Registros de restauração estética publicados no perfil da Dra. Letícia — diagnóstico e resultado, como ela compartilha com os pacientes.</p>
     </div>
     <div class="results-grid">
       <figure class="result reveal">
-        <img src="assets/asset-093e49bcda.jpg" alt="Antes e depois de restauração estética em dentes anteriores" loading="lazy" />
-        <figcaption><span>Restauração estética · antes e depois</span>
+        <img src="assets/asset-093e49bcda.jpg" alt="Diagnóstico e resultado de restauração estética em dentes anteriores" loading="lazy" />
+        <figcaption><span>Restauração estética · diagnóstico e resultado</span>
           <a href="https://www.instagram.com/p/Dc1vz0oBzQg/" target="_blank" rel="noopener">Ver no Instagram</a></figcaption>
       </figure>
       <figure class="result result--offset reveal rd1">
-        <img src="assets/asset-be43ddacb2.jpg" alt="Antes e depois de restauração estética reconstruindo um dente anterior fraturado" loading="lazy" />
-        <figcaption><span>Restauração estética · antes e depois</span>
+        <img src="assets/asset-be43ddacb2.jpg" alt="Diagnóstico e resultado de restauração estética em um dente anterior fraturado" loading="lazy" />
+        <figcaption><span>Restauração estética · diagnóstico e resultado</span>
           <a href="https://www.instagram.com/p/Db3W9X6g1xh/" target="_blank" rel="noopener">Ver no Instagram</a></figcaption>
       </figure>
     </div>
@@ -685,7 +696,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     <div>
       <p class="kicker reveal">Dúvidas frequentes</p>
       <h2 class="reveal rd1">Perguntas<br /><span class="it">antes de agendar</span></h2>
-      <p class="lead reveal rd2">Não achou a sua dúvida? Chame no WhatsApp — a conversa é direta e sem compromisso.</p>
+      <p class="lead reveal rd2">Não achou a sua dúvida? Chame no WhatsApp — a conversa é direta e sem pressa.</p>
       <div class="hero-actions reveal rd2">
         <a class="btn btn-dark" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20agendar." target="_blank" rel="noopener">Perguntar no WhatsApp</a>
       </div>
@@ -713,7 +724,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
       </details>
       <details>
         <summary>Como agendo a avaliação?<span class="plus" aria-hidden="true">+</span></summary>
-        <p class="answer">Pelo WhatsApp (31) 99578-5161 ou pelo Instagram @dra.leticiataynara. Conte o que você procura e combine o melhor dia e horário — sem compromisso.</p>
+        <p class="answer">Pelo WhatsApp (31) 99578-5161 ou pelo Instagram @dra.leticiataynara. Conte o que você procura e combine o melhor dia e horário.</p>
       </details>
     </div>
   </div>
@@ -724,7 +735,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   <div class="wrap">
     <p class="kicker reveal">Agende sua avaliação</p>
     <h2 class="reveal rd1">Vamos cuidar<br />do seu <span class="it">sorriso?</span></h2>
-    <p class="lead reveal rd2">Chame no WhatsApp, conte o que você procura e combine a sua avaliação em Entre Rios de Minas-MG. A primeira conversa é sem compromisso.</p>
+    <p class="lead reveal rd2">Chame no WhatsApp, conte o que você procura e combine a sua avaliação em Entre Rios de Minas-MG.</p>
     <div class="contact-actions reveal rd2">
       <a class="btn btn-gold" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
@@ -757,7 +768,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
 <footer>
   <div class="foot">
     <span class="fbrand">Letícia Taynara</span>
-    <span>Dra. Letícia Taynara · CRO-MG 66065 · Odontologia &amp; Estética Facial · Entre Rios de Minas-MG</span>
+    <span>Dra. Letícia Taynara · Cirurgiã-dentista · CRO-MG 66065 · Entre Rios de Minas-MG</span>
     <a href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener">Instagram</a>
     <span>© <span id="year">2026</span> · Conteúdo informativo — não substitui a avaliação clínica.</span>
   </div>
@@ -778,7 +789,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   var track = document.getElementById("marqueeTrack");
   track.innerHTML += track.innerHTML;
 
-  /* hero: sequência de 113 frames (WebP) em canvas full-bleed, avançando
+  /* hero: sequência de frames (WebP) em canvas full-bleed, avançando
      com o scroll (scrub reversível, com suavização) — sem depender de
      codec de vídeo; só os textos sobem, em capítulos sincronizados.
      O último quadro é ela de olhos abertos sorrindo (9,4s do vídeo
@@ -831,12 +842,18 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     }
     /* --- frames em canvas --- */
     var ctx = canvas.getContext("2d");
-    var TOTAL = 113;
+    /* quadros com piscada ficam de fora, para a rolagem nunca parar de olhos fechados */
+    var BLINKS = [[7,11],[29,32],[50,53],[76,79],[106,109]];
+    var LIST = [];
+    for (var q = 1; q <= 113; q++) {
+      if (!BLINKS.some(function(r){ return q >= r[0] && q <= r[1]; })) LIST.push(q);
+    }
+    var TOTAL = LIST.length;
     var frames = new Array(TOTAL);
     var loaded = new Array(TOTAL);
     var drawnIndex = -1, canvasW = 0, canvasH = 0;
     function frameSrc(i){
-      var n = String(i + 1);
+      var n = String(LIST[i]);
       while (n.length < 3) n = "0" + n;
       return "assets/frames/frame-" + n + ".webp";
     }
