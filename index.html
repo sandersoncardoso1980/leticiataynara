@@ -23,6 +23,38 @@
 <meta name="twitter:title" content="Dra. Letícia Taynara — Odontologia & Estética Facial" />
 <meta name="twitter:description" content="Implantes, cirurgias e harmonização facial em Entre Rios de Minas-MG. Agende sua avaliação pelo WhatsApp." />
 <meta name="twitter:image" content="https://leticiataynara.alquimia-digital.workers.dev/assets/og.jpg" />
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54LCWQHR');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) — GA4 + contagem de cliques
+     Eventos: whatsapp_click / instagram_click / email_click,
+     com event_label = rótulo da seção (data-ga-cta de cada botão:
+     nav, hero, implantes, cirurgias, harmonizacao, faq, contato,
+     flutuante etc.). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4S5PK7VJGW"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('config', 'G-4S5PK7VJGW');
+window.trackCta = function(label, channel){
+  var eventName = channel === "whatsapp" ? "whatsapp_click"
+    : channel === "instagram" ? "instagram_click"
+    : channel === "email" ? "email_click" : "cta_click";
+  gtag("event", eventName, {
+    event_category: "cta",
+    event_label: label,
+    cta_label: label,
+    cta_channel: channel,
+    transport_type: "beacon"
+  });
+};
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dentist","name":"Dra. Letícia Taynara","description":"Odontologia e estética facial: implantes, cirurgias e harmonização facial.","telephone":"+55 31 99578-5161","email":"draleticiataynara@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Entre Rios de Minas","addressRegion":"MG","addressCountry":"BR"},"sameAs":["https://www.instagram.com/dra.leticiataynara/"]}
 </script>
@@ -260,6 +292,16 @@ h2 .it{font-family:var(--italic);font-style:italic;text-transform:none;color:var
 .contact-lines small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);text-align:left}
 .contact-lines a:hover{color:var(--gold)}
 
+/* endereço e horário: linhas prontas para quando os dados reais
+   chegarem — mesmo padrão visual das demais linhas de contato.
+   Ver o comentário "ENDEREÇO E HORÁRIO" na seção de contato. */
+@media (min-width:901px){
+  .contact-lines .contact-address,
+  .contact-lines .contact-hours{align-items:flex-start;text-align:left;line-height:1.55}
+  .contact-lines .contact-address svg,
+  .contact-lines .contact-hours svg{margin-top:3px}
+}
+
 footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px,5vw,72px) calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .foot{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between;align-items:center;font-size:13px;line-height:1.7}
 .foot .fbrand{font-family:var(--serif);color:var(--paper);letter-spacing:.3em;text-transform:uppercase;font-size:14px}
@@ -458,6 +500,10 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54LCWQHR"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="nav" id="nav">
   <a class="brand" href="#inicio" aria-label="Dra. Letícia Taynara — início">Letícia <b>Taynara</b></a>
@@ -467,7 +513,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     <a href="#avaliacao">Avaliação</a>
     <a href="#resultados">Resultados</a>
     <a href="#duvidas">Dúvidas</a>
-    <a class="nav-cta" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar</a>
+    <a class="nav-cta" data-ga-cta="nav" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar</a>
   </nav>
 </header>
 
@@ -507,7 +553,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
           <p class="hero-title2" data-in="0.70 0.78">Sorrir sem pensar <span class="it">duas vezes</span></p>
           <p class="hero-sub" data-in="0.73 0.81">A primeira conversa é pelo WhatsApp: conte o que você procura e combine a sua avaliação em Entre Rios de Minas-MG.</p>
           <div class="hero-actions" data-in="0.76 0.84">
-            <a class="btn btn-dark" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            <a class="btn btn-dark" data-ga-cta="hero" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
               Agendar avaliação
             </a>
@@ -566,7 +612,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
           <h3>Implantes</h3>
           <p>Para quem perdeu um ou mais dentes e quer voltar a mastigar, falar e sorrir com segurança. O implante substitui a raiz do dente e sustenta uma prótese feita para o seu sorriso — o planejamento considera a sua saúde bucal, o osso disponível e o resultado que você espera, etapa por etapa.</p>
           <div class="tags"><span>Reabilitação oral</span><span>Prótese sobre implante</span><span>Planejamento individual</span></div>
-          <a class="go" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Quero%20saber%20mais%20sobre%20implantes%20e%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre implantes
+          <a class="go" data-ga-cta="implantes" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Quero%20saber%20mais%20sobre%20implantes%20e%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre implantes
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <figure class="chapter-photo">
@@ -581,7 +627,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
           <h3>Cirurgias</h3>
           <p>Procedimentos cirúrgicos odontológicos conduzidos com técnica, previsibilidade e acolhimento — do preparo ao pós-operatório. Você sabe o que será feito, por quê, e como cuidar da recuperação em casa, com acompanhamento próximo em cada fase.</p>
           <div class="tags"><span>Cirurgia oral</span><span>Pós-operatório acompanhado</span><span>Orientações claras</span></div>
-          <a class="go" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Quero%20saber%20mais%20sobre%20cirurgias%20e%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre cirurgias
+          <a class="go" data-ga-cta="cirurgias" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Quero%20saber%20mais%20sobre%20cirurgias%20e%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre cirurgias
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <figure class="chapter-photo">
@@ -596,7 +642,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
           <h3>Harmonização <span class="it">facial</span></h3>
           <p>Estética facial com olhar de quem entende a estrutura do rosto: realçar o que já é seu, suavizar o que incomoda e manter a naturalidade. Nada de exagero — o objetivo é você se reconhecer no espelho, na sua melhor versão.</p>
           <div class="tags"><span>Estética facial</span><span>Naturalidade</span><span>Equilíbrio do rosto</span></div>
-          <a class="go" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Quero%20saber%20mais%20sobre%20harmoniza%C3%A7%C3%A3o%20facial%20e%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre harmonização
+          <a class="go" data-ga-cta="harmonizacao" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Quero%20saber%20mais%20sobre%20harmoniza%C3%A7%C3%A3o%20facial%20e%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre harmonização
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <figure class="chapter-photo">
@@ -678,17 +724,17 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     </div>
     <div class="results-grid">
       <figure class="result reveal">
-        <img src="assets/asset-093e49bcda.jpg" alt="Diagnóstico e resultado de restauração estética em dentes anteriores" loading="lazy" />
+        <img src="assets/asset-83cd45319a.jpg" alt="Diagnóstico e resultado de restauração estética em dentes anteriores" loading="lazy" />
         <figcaption><span>Restauração estética · diagnóstico e resultado</span>
-          <a href="https://www.instagram.com/p/Dc1vz0oBzQg/" target="_blank" rel="noopener">Ver no Instagram</a></figcaption>
+          <a data-ga-cta="resultados-post-1" data-ga-channel="instagram" href="https://www.instagram.com/p/Dc1vz0oBzQg/" target="_blank" rel="noopener">Ver no Instagram</a></figcaption>
       </figure>
       <figure class="result result--offset reveal rd1">
-        <img src="assets/asset-be43ddacb2.jpg" alt="Diagnóstico e resultado de restauração estética em um dente anterior fraturado" loading="lazy" />
+        <img src="assets/asset-cd2d0b0f2b.jpg" alt="Diagnóstico e resultado de restauração estética em um dente anterior fraturado" loading="lazy" />
         <figcaption><span>Restauração estética · diagnóstico e resultado</span>
-          <a href="https://www.instagram.com/p/Db3W9X6g1xh/" target="_blank" rel="noopener">Ver no Instagram</a></figcaption>
+          <a data-ga-cta="resultados-post-2" data-ga-channel="instagram" href="https://www.instagram.com/p/Db3W9X6g1xh/" target="_blank" rel="noopener">Ver no Instagram</a></figcaption>
       </figure>
     </div>
-    <p class="note reveal">Fotos publicadas em <a href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--gold)">@dra.leticiataynara</a>. Cada caso é único e os resultados variam conforme a avaliação clínica — o que é possível para o seu sorriso, a Dra. Letícia define com você na consulta.</p>
+    <p class="note reveal">Fotos publicadas em <a data-ga-cta="resultados-perfil" data-ga-channel="instagram" href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--gold)">@dra.leticiataynara</a>. Cada caso é único e os resultados variam conforme a avaliação clínica — o que é possível para o seu sorriso, a Dra. Letícia define com você na consulta.</p>
   </div>
 </section>
 
@@ -700,7 +746,7 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
       <h2 class="reveal rd1">Perguntas<br /><span class="it">antes de agendar</span></h2>
       <p class="lead reveal rd2">Não achou a sua dúvida? Chame no WhatsApp — a conversa é direta e sem pressa.</p>
       <div class="hero-actions reveal rd2">
-        <a class="btn btn-dark" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20agendar." target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+        <a class="btn btn-dark" data-ga-cta="faq" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20agendar." target="_blank" rel="noopener">Perguntar no WhatsApp</a>
       </div>
     </div>
     <div class="faq-list reveal rd1">
@@ -739,26 +785,44 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     <h2 class="reveal rd1">Vamos cuidar<br />do seu <span class="it">sorriso?</span></h2>
     <p class="lead reveal rd2">Chame no WhatsApp, conte o que você procura e combine a sua avaliação em Entre Rios de Minas-MG.</p>
     <div class="contact-actions reveal rd2">
-      <a class="btn btn-gold" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+      <a class="btn btn-gold" data-ga-cta="contato" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
         Chamar no WhatsApp
       </a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener">Ver o Instagram</a>
+      <a class="btn btn-ghost" data-ga-cta="contato" data-ga-channel="instagram" href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener">Ver o Instagram</a>
     </div>
     <div class="contact-lines reveal">
-      <a href="https://wa.me/5531995785161" target="_blank" rel="noopener">
+      <a data-ga-cta="contato-linha" data-ga-channel="whatsapp" href="https://wa.me/5531995785161" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
         <span><small>WhatsApp</small>(31) 99578-5161</span>
       </a>
-      <a href="mailto:draleticiataynara@gmail.com">
+      <a data-ga-cta="contato-linha" data-ga-channel="email" href="mailto:draleticiataynara@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
         <span><small>E-mail</small>draleticiataynara@gmail.com</span>
       </a>
-      <a href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener">
+      <a data-ga-cta="contato-linha" data-ga-channel="instagram" href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
         <span><small>Instagram</small>@dra.leticiataynara</span>
       </a>
-      <span>
+      <!-- ============================================================
+           ENDEREÇO E HORÁRIO — aguardando os dados reais (não inventar).
+           Quando chegarem, preencher aqui, neste mesmo padrão visual:
+           1) na linha abaixo, trocar o rótulo "Atendimento" por
+              "Endereço" e o texto pelo endereço completo
+              (rua, número, bairro — Entre Rios de Minas · MG),
+              podendo virar link do mapa (href do Google Maps);
+           2) descomentar a linha de horário logo abaixo e preencher
+              os dias/horas reais de atendimento;
+           3) atualizar também: a resposta "Onde fica o consultório?"
+              no FAQ e o JSON-LD no <head> (streetAddress, postalCode
+              e openingHoursSpecification).
+           Linha de horário pronta para descomentar e preencher:
+      <span class="contact-hours">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span><small>Horário de atendimento</small>[dias e horas reais]</span>
+      </span>
+           ============================================================ -->
+      <span class="contact-address">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span><small>Atendimento</small>Entre Rios de Minas · MG</span>
       </span>
@@ -771,12 +835,12 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   <div class="foot">
     <span class="fbrand">Letícia Taynara</span>
     <span>Dra. Letícia Taynara · Cirurgiã-dentista · CRO-MG 66065 · Entre Rios de Minas-MG</span>
-    <a href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener">Instagram</a>
+    <a data-ga-cta="rodape" data-ga-channel="instagram" href="https://www.instagram.com/dra.leticiataynara/" target="_blank" rel="noopener">Instagram</a>
     <span>© <span id="year">2026</span> · Conteúdo informativo — não substitui a avaliação clínica.</span>
   </div>
 </footer>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Agendar avaliação pelo WhatsApp">
+<a class="wa-float" id="waFloat" data-ga-cta="flutuante" data-ga-channel="whatsapp" href="https://wa.me/5531995785161?text=Ol%C3%A1%2C%20Dra.%20Let%C3%ADcia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Agendar avaliação pelo WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
 </a>
 
@@ -982,6 +1046,16 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
     var foot = document.querySelector("footer");
     if (foot) waIO.observe(foot);
   }
+
+  /* contagem de cliques (GA4): todo CTA com data-ga-cta dispara
+     whatsapp_click / instagram_click / email_click com o rótulo da
+     seção. Com o ID placeholder, nada sai da página (ver <head>). */
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target.closest("[data-ga-cta]") : null;
+    if (!el || typeof window.trackCta !== "function") return;
+    window.trackCta(el.getAttribute("data-ga-cta"),
+                    el.getAttribute("data-ga-channel") || "cta");
+  });
 
   /* FAQ: abre um por vez */
   var faqs = document.querySelectorAll(".faq-list details");
