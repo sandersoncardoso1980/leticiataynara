@@ -7,7 +7,7 @@
 <title>Dra. Letícia Taynara — Implantes, Cirurgias e Harmonização Facial em Entre Rios de Minas</title>
 <meta name="description" content="Dra. Letícia Taynara (CRO-MG 66065): odontologia e estética facial em Entre Rios de Minas-MG. Implantes, cirurgias e harmonização facial. Agende sua avaliação pelo WhatsApp." />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
-<link rel="apple-touch-icon" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/asset-0a5e70e66e.png" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content="Dra. Letícia Taynara" />
@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dentist","name":"Dra. Letícia Taynara","description":"Odontologia e estética facial: implantes, cirurgias e harmonização facial.","telephone":"+55 31 99578-5161","email":"draleticiataynara@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Entre Rios de Minas","addressRegion":"MG","addressCountry":"BR"},"sameAs":["https://www.instagram.com/dra.leticiataynara/"]}
 </script>
-<link rel="preload" as="video" href="assets/hero.mp4" type="video/mp4" />
+<link rel="preload" as="image" href="assets/asset-1c9d58637f.webp" type="image/webp" fetchpriority="high" />
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,7 +39,7 @@
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-img,video{display:block;max-width:100%}
+img,canvas{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--gold);color:#fff}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
@@ -66,9 +66,9 @@ a{color:inherit;text-decoration:none}
 /* ---------- hero: vídeo full-bleed que avança com o scroll ---------- */
 .hero{position:relative;height:380vh;height:380svh;padding:0;background:#141414}
 .hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero-media{position:absolute;inset:0;background:#e9e4da}
-.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 17%;
-  animation:heroZoom 2.4s cubic-bezier(.19,1,.22,1) backwards}
+.hero-media{position:absolute;inset:0;background:#e9e4da;overflow:hidden}
+.hero-media img,.hero-media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 17%}
+.hero-media{animation:heroZoom 2.4s cubic-bezier(.19,1,.22,1) backwards}
 @keyframes heroZoom{from{transform:scale(1.07)}}
 .hero-chapters{position:absolute;inset:0;z-index:2}
 .hero-chapter{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
@@ -322,7 +322,8 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   .hero-chapters{position:relative}
   .hero-chapter{position:relative;inset:auto;min-height:92svh;pointer-events:auto;animation:none}
   .hero-chapter a{pointer-events:auto}
-  .hero-media video{animation:none}
+  .hero-media{animation:none}
+  .hero-media canvas{display:none}
   .scroll-hint,.hero-index,.hero-progress{display:none}
 }
 </style>
@@ -342,13 +343,12 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
 </header>
 
 <main>
-<!-- HERO: vídeo full-bleed que avança com o scroll; só os textos sobem -->
+<!-- HERO: sequência de frames full-bleed que avança com o scroll; só os textos sobem -->
 <section class="hero" id="inicio">
   <div class="hero-stage">
     <figure class="hero-media">
-      <video id="heroVideo" muted playsinline preload="auto" poster="assets/asset-8bca304f8e.jpg" aria-label="Vídeo da Dra. Letícia Taynara no consultório">
-        <source src="assets/hero.mp4" type="video/mp4" />
-      </video>
+      <img src="assets/asset-1c9d58637f.webp" alt="Dra. Letícia Taynara no consultório, de jaleco preto, sorrindo" fetchpriority="high" />
+      <canvas id="heroCanvas" role="img" aria-label="Dra. Letícia Taynara no consultório, de jaleco preto, sorrindo"></canvas>
     </figure>
     <div class="hero-chapters">
       <div class="hero-chapter hero-chapter--intro">
@@ -662,9 +662,12 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   var track = document.getElementById("marqueeTrack");
   track.innerHTML += track.innerHTML;
 
-  /* hero: vídeo full-bleed avança com o scroll (scrub reversível, com
-     suavização); só os textos sobem, em capítulos sincronizados.
-     Nav transparente sobre o vídeo; fundo papel só depois do hero. */
+  /* hero: sequência de 113 frames (WebP) em canvas full-bleed, avançando
+     com o scroll (scrub reversível, com suavização) — sem depender de
+     codec de vídeo; só os textos sobem, em capítulos sincronizados.
+     O último quadro é ela de olhos abertos sorrindo (9,4s do vídeo
+     original; a piscada do fim ficou fora).
+     Nav transparente sobre o hero; fundo papel só depois dele. */
   var hero = document.querySelector(".hero");
   var nav = document.getElementById("nav");
   var wa = document.getElementById("waFloat");
@@ -677,8 +680,8 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
   }
   measureHero();
 
-  var video = document.getElementById("heroVideo");
-  if (!reduced && video) {
+  var canvas = document.getElementById("heroCanvas");
+  if (!reduced && canvas && canvas.getContext) {
     var bar = document.getElementById("heroProgressBar");
     var indexNow = document.getElementById("heroIndexNow");
     var ctaChapter = document.getElementById("heroCta");
@@ -708,7 +711,82 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
       ctaChapter.classList.toggle("is-active", active);
       if ("inert" in ctaChapter) ctaChapter.inert = !active;
     }
-    var target = 0, current = 0, rafId = null, duration = 0;
+    /* --- frames em canvas --- */
+    var ctx = canvas.getContext("2d");
+    var TOTAL = 113;
+    var frames = new Array(TOTAL);
+    var loaded = new Array(TOTAL);
+    var drawnIndex = -1, canvasW = 0, canvasH = 0;
+    function frameSrc(i){
+      var n = String(i + 1);
+      while (n.length < 3) n = "0" + n;
+      return "assets/frames/frame-" + n + ".webp";
+    }
+    function resizeCanvas(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      var nw = Math.round(w * dpr), nh = Math.round(h * dpr);
+      if (canvas.width !== nw || canvas.height !== nh) {
+        canvas.width = nw; canvas.height = nh; drawnIndex = -1;
+      }
+      canvasW = nw; canvasH = nh;
+    }
+    function nearestLoaded(idx){
+      if (loaded[idx]) return idx;
+      for (var d = 1; d < TOTAL; d++) {
+        if (idx - d >= 0 && loaded[idx - d]) return idx - d;
+        if (idx + d < TOTAL && loaded[idx + d]) return idx + d;
+      }
+      return -1;
+    }
+    function drawFrame(p){
+      resizeCanvas();
+      if (!canvasW || !canvasH) return;
+      var want = Math.round(p * (TOTAL - 1));
+      var idx = nearestLoaded(want);
+      if (idx < 0 || idx === drawnIndex) return;
+      var img = frames[idx];
+      var iw = img.naturalWidth || 720, ih = img.naturalHeight || 1280;
+      /* cover: preenche a tela sem distorcer, foco no rosto (17% do topo,
+         igual ao object-position da imagem estática atrás do canvas) */
+      var scale = Math.max(canvasW / iw, canvasH / ih);
+      var dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(img, (canvasW - dw) / 2, (canvasH - dh) * 0.17, dw, dh);
+      drawnIndex = idx;
+    }
+    /* pré-carga com prioridade, sem travar a página: os 12 primeiros
+       quadros de imediato; o restante em segundo plano, primeiro um
+       quadro a cada 6 (cobertura de toda a sequência) e depois os
+       que faltam. Enquanto chegam, desenha-se o quadro carregado
+       mais próximo do ponto do scroll. */
+    var queue = [], queued = {}, activeLoads = 0;
+    function enqueue(i){ if (!queued[i] && !loaded[i]) { queued[i] = 1; queue.push(i); } }
+    function pump(){
+      while (activeLoads < 6 && queue.length) {
+        (function(idx){
+          activeLoads++;
+          var img = new Image();
+          img.decoding = "async";
+          try { img.fetchPriority = idx < 12 ? "high" : "low"; } catch (e) {}
+          img.onload = function(){
+            frames[idx] = img; loaded[idx] = true; activeLoads--;
+            schedule(); pump();
+          };
+          img.onerror = function(){ activeLoads--; pump(); };
+          img.src = frameSrc(idx);
+        })(queue.shift());
+      }
+    }
+    for (var fi = 0; fi < Math.min(12, TOTAL); fi++) enqueue(fi);
+    pump();
+    setTimeout(function(){
+      for (var a = 12; a < TOTAL; a += 6) enqueue(a);
+      for (var b = 0; b < TOTAL; b++) enqueue(b);
+      pump();
+    }, 350);
+
+    var target = 0, current = 0, rafId = null;
     function computeTarget(){
       var total = hero.offsetHeight - window.innerHeight;
       target = total > 0 ? clamp01(((window.scrollY || 0) - hero.offsetTop) / total) : 0;
@@ -719,38 +797,22 @@ footer{background:var(--ink);color:rgba(247,245,240,.72);padding:44px clamp(20px
       current += (target - current) * 0.14;
       if (Math.abs(target - current) < 0.0004) current = target;
       applyProgress(current);
-      if (duration > 0 && !video.seeking) {
-        /* o vídeo tem 10s, mas no fim ela fecha os olhos (piscada em ~9,9s);
-           o scrub termina em 9,4s, com ela de olhos abertos sorrindo */
-        var t = current * Math.min(duration - 0.04, 9.4);
-        if (Math.abs(video.currentTime - t) > 0.02) {
-          try { video.currentTime = t; } catch (e) {}
-        }
-      }
+      drawFrame(current);
       onScrollChrome();
       if (current !== target) schedule();
     }
     function schedule(){ if (rafId === null) rafId = requestAnimationFrame(frame); }
     window.addEventListener("scroll", schedule, {passive:true});
-    window.addEventListener("resize", function(){ measureHero(); schedule(); });
-    video.addEventListener("loadedmetadata", function(){
-      duration = video.duration || 0; schedule();
+    window.addEventListener("resize", function(){
+      measureHero(); drawnIndex = -1; schedule();
     });
-    video.addEventListener("seeked", schedule);
-    if (video.readyState >= 1) duration = video.duration || 0;
-    /* prime: play+pause garante o decode p/ scrub no iOS */
-    var prime = video.play();
-    if (prime && prime.then) {
-      prime.then(function(){ video.pause(); schedule(); })
-           .catch(function(){ schedule(); });
-    }
     computeTarget();
     current = target;
     applyProgress(current);
     onScrollChrome();
     schedule();
   } else {
-    if (video) { video.removeAttribute("autoplay"); video.pause(); }
+    /* reduced-motion/sem canvas: fica o primeiro quadro estático */
     window.addEventListener("scroll", onScrollChrome, {passive:true});
     window.addEventListener("resize", measureHero);
     onScrollChrome();
